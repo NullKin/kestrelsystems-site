@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -128,4 +127,106 @@
         <h1>Deterministic document intelligence and API orchestration for engineering teams.</h1>
         <p>Kestrel Systems builds reliable ingestion pipelines, schema-validated OCR extraction, and policy-enforced execution layers that connect unstructured operational documents to production backends.</p>
         <div class="cta-row">
-          <a href="#platform
+          <a href="#platform" class="btn-primary">Explore Platform</a>
+          <a href="mailto:rohan.kulkarni@kestrelsystems.me" class="btn-secondary">Engineering Inquiries</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="platform">
+      <div class="container">
+        <h2>Core Platform Modules</h2>
+        <p class="section-sub">Modular services designed for predictable latency, strict JSON schema adherence, and auditable execution.</p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag">01 / EXTRACTION</span>
+            <h3>Kestrel DocParse</h3>
+            <p>High-throughput OCR and layout-aware parsing engine converting PDFs, invoices, and compliance filings into typed JSON payloads with field-level confidence scores.</p>
+          </div>
+          <div class="card">
+            <span class="tag">02 / ORCHESTRATION</span>
+            <h3>Kestrel FlowEngine</h3>
+            <p>Event-driven webhook router and asynchronous job queue supporting idempotent retries, rate-limit smoothing, and multi-provider API fallback chains.</p>
+          </div>
+          <div class="card">
+            <span class="tag">03 / GOVERNANCE</span>
+            <h3>Kestrel Guard</h3>
+            <p>Inline policy evaluation, PII redaction, and immutable request audit logging built for regulated internal workflows and LLM-assisted pipelines.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container">
+        <h2>Integration Overview</h2>
+        <p class="section-sub">All services expose versioned REST endpoints authenticated via scoped bearer tokens and signed webhook callbacks.</p>
+        <div class="arch-box">
+POST /v1/pipelines/extract HTTP/1.1<br/>
+Host: api.kestrelsystems.me<br/>
+Authorization: Bearer ks_live_••••••••••••••••<br/>
+Content-Type: application/json<br/><br/>
+{<br/>
+  "pipeline": "invoice-schema-v2",<br/>
+  "strict_validation": true,<br/>
+  "redact_pii": ["tax_id", "account_number"]<br/>
+}
+        </div>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="container">
+        <h2>Security & Data Handling</h2>
+        <p class="section-sub">Built with zero-retention defaults for transient document processing.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Transport & Storage Encryption</h3>
+            <p>All external traffic is enforced over TLS 1.3. Ephemeral processing buffers are encrypted at rest using AES-256 and purged immediately upon job completion.</p>
+          </div>
+          <div class="card">
+            <h3>No Model Training on Client Data</h3>
+            <p>Customer documents, prompts, and extracted payloads are strictly isolated per workspace and are never used to train external or shared foundation models.</p>
+          </div>
+          <div class="card">
+            <h3>Role-Based Access Control</h3>
+            <p>Granular API key scoping, IP allowlisting, and full audit trails across every workspace member and automated service account.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom: none;">
+      <div class="container">
+        <h2>Organization & Team Contacts</h2>
+        <p class="section-sub">For API onboarding, integration support, or security reviews, contact our engineering and operations leads directly.</p>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <strong>Platform & Infrastructure</strong>
+            <a href="mailto:rohan.kulkarni@kestrelsystems.me">rohan.kulkarni@kestrelsystems.me</a>
+          </div>
+          <div class="contact-item">
+            <strong>Product Engineering</strong>
+            <a href="mailto:ananya.deshmukh@kestrelsystems.me">ananya.deshmukh@kestrelsystems.me</a>
+          </div>
+          <div class="contact-item">
+            <strong>Security & Systems</strong>
+            <a href="mailto:vikram.nair@kestrelsystems.me">vikram.nair@kestrelsystems.me</a>
+          </div>
+          <div class="contact-item">
+            <strong>Solutions & Integrations</strong>
+            <a href="mailto:meera.krishnan@kestrelsystems.me">meera.krishnan@kestrelsystems.me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+      <span>© 2026 Kestrel Systems. All rights reserved.</span>
+      <span>Domain: kestrelsystems.me</span>
+    </div>
+  </footer>
+</body>
+</html>
