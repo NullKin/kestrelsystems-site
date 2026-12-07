@@ -1,1 +1,131 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kestrel Systems — Workflow & Document Intelligence Infrastructure</title>
+  <meta name="description" content="Kestrel Systems builds deterministic document extraction, event-driven workflow automation, and policy-enforced API infrastructure for engineering teams." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --border: #1f293d;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 15, 23, 0.9);
+      backdrop-filter: blur(8px);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em; display: flex; align-items: center; gap: 10px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 2px; background: var(--accent); display: inline-block; }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero { padding: 84px 0 64px; border-bottom: 1px solid var(--border); }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.18; max-width: 780px; margin-bottom: 20px; font-weight: 700; }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 650px; margin-bottom: 32px; }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent);
+      color: #06101d;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      background: var(--surface);
+    }
+
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.6rem; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); margin-bottom: 36px; max-width: 620px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--text); }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: var(--accent); margin-bottom: 10px; display: block; }
+
+    .arch-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .contact-item strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+    .contact-item span, .contact-item a { color: var(--muted); font-size: 0.92rem; text-decoration: none; }
+    .contact-item a:hover { color: var(--accent); }
+
+    footer { padding: 32px 0; color: var(--muted); font-size: 0.86rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="brand-dot"></span> Kestrel Systems</div>
+      <nav class="nav-links">
+        <a href="#platform">Platform</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#security">Security</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Infrastructure & Workflow Automation</span>
+        <h1>Deterministic document intelligence and API orchestration for engineering teams.</h1>
+        <p>Kestrel Systems builds reliable ingestion pipelines, schema-validated OCR extraction, and policy-enforced execution layers that connect unstructured operational documents to production backends.</p>
+        <div class="cta-row">
+          <a href="#platform
