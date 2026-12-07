@@ -1,232 +1,1367 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kestrel Systems — Workflow & Document Intelligence Infrastructure</title>
+  <title>Kestrel Systems — Deterministic Document & Workflow Infrastructure</title>
   <meta name="description" content="Kestrel Systems builds deterministic document extraction, event-driven workflow automation, and policy-enforced API infrastructure for engineering teams." />
+
+  <!-- Google Fonts: Inter & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F6F2',
+            surface: '#FFFFFF',
+            hairline: '#E2E0D8',
+            ink: '#111315',
+            slate: '#525866',
+            signal: '#C2410C',
+            signalHover: '#9A3412',
+            statusGreen: '#15803D',
+            codeBg: '#14171C',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          letterSpacing: {
+            display: '-0.025em',
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #0b0f17;
-      --surface: #121826;
-      --border: #1f293d;
-      --text: #e6edf7;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-dim: rgba(56, 189, 248, 0.12);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      background-color: #F7F6F2;
+      color: #111315;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-    }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 20px 0;
-      position: sticky;
-      top: 0;
-      background: rgba(11, 15, 23, 0.9);
-      backdrop-filter: blur(8px);
-    }
-    .nav { display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em; display: flex; align-items: center; gap: 10px; }
-    .brand-dot { width: 10px; height: 10px; border-radius: 2px; background: var(--accent); display: inline-block; }
-    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; }
-    .nav-links a { color: var(--muted); text-decoration: none; }
-    .nav-links a:hover { color: var(--text); }
-
-    .hero { padding: 84px 0 64px; border-bottom: 1px solid var(--border); }
-    .badge {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-dim);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-    }
-    h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.18; max-width: 780px; margin-bottom: 20px; font-weight: 700; }
-    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 650px; margin-bottom: 32px; }
-    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
-    .btn-primary {
-      background: var(--accent);
-      color: #06101d;
-      font-weight: 600;
-      padding: 12px 22px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
-    .btn-secondary {
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px 22px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 0.95rem;
-      background: var(--surface);
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
-    h2 { font-size: 1.6rem; margin-bottom: 10px; }
-    .section-sub { color: var(--muted); margin-bottom: 36px; max-width: 620px; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 24px;
-    }
-    .card h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--text); }
-    .card p { color: var(--muted); font-size: 0.94rem; }
-    .tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: var(--accent); margin-bottom: 10px; display: block; }
-
-    .arch-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 24px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      overflow-x: auto;
+    /* Subtle architectural dot grid for technical diagram container */
+    .arch-grid-bg {
+      background-image: radial-gradient(#D5D2C8 1px, transparent 1px);
+      background-size: 16px 16px;
     }
 
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .contact-item strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
-    .contact-item span, .contact-item a { color: var(--muted); font-size: 0.92rem; text-decoration: none; }
-    .contact-item a:hover { color: var(--accent); }
+    /* Syntax highlighting tokens for dark code & JSON panels */
+    .tok-key { color: #93C5FD; }
+    .tok-str { color: #86EFAC; }
+    .tok-num { color: #FDBA74; }
+    .tok-bool { color: #FCA5A5; }
+    .tok-redact {
+      color: #FDBA74;
+      background-color: rgba(194, 65, 12, 0.28);
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+    .tok-comment { color: #64748B; }
+    .tok-kw { color: #C4B5FD; }
 
-    footer { padding: 32px 0; color: var(--muted); font-size: 0.86rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    /* Custom subtle scrollbars for code panels */
+    .code-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .code-scroll::-webkit-scrollbar-track {
+      background: #14171C;
+    }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: #2D333B;
+      border-radius: 3px;
+    }
   </style>
 </head>
-<body>
-  <header>
-    <div class="container nav">
-      <div class="brand"><span class="brand-dot"></span> Kestrel Systems</div>
-      <nav class="nav-links">
-        <a href="#platform">Platform</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#security">Security</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<body class="bg-paper text-ink selection:bg-signal/15 selection:text-signal">
+
+  <!-- ==================== 1. STICKY TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo & Wordmark -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect x="0.75" y="0.75" width="26.5" height="26.5" rx="4" fill="#FFFFFF" stroke="#111315" stroke-width="1.5"/>
+            <!-- Minimalist angular kestrel wing / geometric bracket mark -->
+            <path d="M8 7V21M8 14L19 7M12.5 11.2L20 21" stroke="#111315" stroke-width="2" stroke-linecap="square"/>
+            <rect x="17.5" y="6.5" width="3" height="3" fill="#C2410C"/>
+          </svg>
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold tracking-tight text-ink leading-none">Kestrel Systems</span>
+            <span class="font-mono text-[10px] text-slate uppercase tracking-wider mt-0.5">kestrelsystems.me</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate">
+          <a href="#platform" class="hover:text-ink transition-colors">Platform</a>
+          <a href="#demo" class="hover:text-ink transition-colors">Pipeline Demo</a>
+          <a href="#api" class="hover:text-ink transition-colors">API &amp; Specs</a>
+          <a href="#security" class="hover:text-ink transition-colors">Security</a>
+          <a href="#team" class="hover:text-ink transition-colors">Team</a>
+        </nav>
+
+        <!-- Right Controls: Status + Primary CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="openModal('statusModal')"
+            class="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded border border-hairline bg-surface hover:border-ink/30 transition-colors text-xs font-mono text-ink"
+            aria-label="View system operational status"
+          >
+            <span class="w-2 h-2 rounded-full bg-statusGreen"></span>
+            <span>Systems Operational</span>
+          </button>
+
+          <a
+            href="#team"
+            class="hidden sm:inline-flex items-center justify-center px-3.5 py-2 rounded bg-ink text-white text-xs font-medium hover:bg-signal transition-colors"
+          >
+            Contact Engineering
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            onclick="toggleMobileMenu()"
+            class="md:hidden inline-flex items-center justify-center p-2 rounded border border-hairline bg-surface text-ink hover:bg-paper"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-hairline bg-surface px-4 py-4 space-y-3">
+      <div class="flex flex-col space-y-2.5 text-sm font-medium text-ink">
+        <a href="#platform" onclick="toggleMobileMenu()" class="py-1 hover:text-signal">Platform</a>
+        <a href="#demo" onclick="toggleMobileMenu()" class="py-1 hover:text-signal">Pipeline Demo</a>
+        <a href="#api" onclick="toggleMobileMenu()" class="py-1 hover:text-signal">API &amp; Specs</a>
+        <a href="#security" onclick="toggleMobileMenu()" class="py-1 hover:text-signal">Security</a>
+        <a href="#team" onclick="toggleMobileMenu()" class="py-1 hover:text-signal">Team</a>
+      </div>
+      <div class="pt-3 border-t border-hairline flex flex-col gap-2.5">
+        <button
+          type="button"
+          onclick="toggleMobileMenu(); openModal('statusModal')"
+          class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded border border-hairline bg-paper text-xs font-mono text-ink"
+        >
+          <span class="w-2 h-2 rounded-full bg-statusGreen"></span>
+          <span>Systems Operational — View Nodes</span>
+        </button>
+        <a
+          href="#team"
+          onclick="toggleMobileMenu()"
+          class="inline-flex items-center justify-center px-3.5 py-2.5 rounded bg-ink text-white text-xs font-medium"
+        >
+          Contact Engineering
+        </a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <span class="badge">Infrastructure & Workflow Automation</span>
-        <h1>Deterministic document intelligence and API orchestration for engineering teams.</h1>
-        <p>Kestrel Systems builds reliable ingestion pipelines, schema-validated OCR extraction, and policy-enforced execution layers that connect unstructured operational documents to production backends.</p>
-        <div class="cta-row">
-          <a href="#platform" class="btn-primary">Explore Platform</a>
-          <a href="mailto:rohan.kulkarni@kestrelsystems.me" class="btn-secondary">Engineering Inquiries</a>
+    <!-- ==================== 2. ASYMMETRIC HERO + LIVE INTERACTIVE WORKBENCH ==================== -->
+    <section id="demo" class="border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 border-x border-hairline bg-surface">
+
+          <!-- Left Column: Editorial Hero Copy (5 cols) -->
+          <div class="lg:col-span-5 p-6 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-hairline">
+            <div>
+              <div class="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-wider text-signal mb-6">
+                <span class="w-1.5 h-1.5 bg-signal"></span>
+                <span>Deterministic Document &amp; Workflow Infrastructure</span>
+              </div>
+
+              <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-display text-ink leading-[1.12] mb-6">
+                Turn unstructured operational documents into schema-verified API payloads.
+              </h1>
+
+              <p class="text-base text-slate leading-relaxed mb-8">
+                Kestrel Systems provides high-throughput OCR extraction, inline PII policy enforcement, and event-driven webhook routing. Built for engineering teams that require predictable JSON schemas and zero-retention security.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 mb-10">
+                <a
+                  href="#platform"
+                  class="inline-flex items-center justify-center px-4 py-2.5 rounded bg-signal hover:bg-signalHover text-white text-sm font-medium transition-colors"
+                >
+                  Inspect Live Pipeline
+                </a>
+                <a
+                  href="#api"
+                  class="inline-flex items-center justify-center px-4 py-2.5 rounded border border-hairline bg-paper hover:border-ink/40 text-ink text-sm font-medium transition-colors"
+                >
+                  Read API Spec
+                </a>
+              </div>
+            </div>
+
+            <!-- Key Telemetry Strip -->
+            <div class="pt-6 border-t border-hairline grid grid-cols-3 gap-4">
+              <div>
+                <div class="font-mono text-xs text-slate uppercase">P95 Latency</div>
+                <div class="font-mono text-lg font-medium text-ink mt-0.5">142 ms</div>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-slate uppercase">Retention</div>
+                <div class="font-mono text-lg font-medium text-ink mt-0.5">0-Day</div>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-slate uppercase">Schema Spec</div>
+                <div class="font-mono text-lg font-medium text-ink mt-0.5">2020-12</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Extraction Workbench (7 cols) -->
+          <div class="lg:col-span-7 bg-paper/60 p-4 sm:p-6 lg:p-8 flex flex-col">
+            <div class="bg-surface border border-hairline rounded-md overflow-hidden flex flex-col flex-1 shadow-[0_1px_2px_rgba(17,19,21,0.04)]">
+              <!-- Workbench Top Bar -->
+              <div class="px-4 py-3 border-b border-hairline bg-paper/80 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs font-medium text-ink">KESTREL WORKBENCH</span>
+                  <span class="text-hairline">|</span>
+                  <span class="font-mono text-[11px] text-slate">DocParse v2.4 + Guard</span>
+                </div>
+                <div class="flex items-center gap-3 font-mono text-[11px]">
+                  <span id="wbLatency" class="text-slate">latency: <strong class="text-ink">138ms</strong></span>
+                  <span id="wbStatus" class="inline-flex items-center gap-1.5 text-statusGreen font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-statusGreen"></span>
+                    SCHEMA PASS
+                  </span>
+                </div>
+              </div>
+
+              <!-- Document Selector Tabs -->
+              <div class="px-4 pt-3 border-b border-hairline flex flex-wrap gap-1.5 bg-surface" role="tablist" aria-label="Sample Documents">
+                <button
+                  type="button"
+                  data-doc="invoice"
+                  onclick="selectWorkbenchDoc('invoice')"
+                  class="wb-tab px-3 py-2 text-xs font-medium border-b-2 border-signal text-ink transition-colors"
+                >
+                  Vendor Invoice #4082
+                </button>
+                <button
+                  type="button"
+                  data-doc="gst"
+                  onclick="selectWorkbenchDoc('gst')"
+                  class="wb-tab px-3 py-2 text-xs font-medium border-b-2 border-transparent text-slate hover:text-ink transition-colors"
+                >
+                  Compliance Filing (GST)
+                </button>
+                <button
+                  type="button"
+                  data-doc="manifest"
+                  onclick="selectWorkbenchDoc('manifest')"
+                  class="wb-tab px-3 py-2 text-xs font-medium border-b-2 border-transparent text-slate hover:text-ink transition-colors"
+                >
+                  Shipping Manifest
+                </button>
+              </div>
+
+              <!-- Interactive Policy Toggles -->
+              <div class="px-4 py-2.5 border-b border-hairline bg-paper/50 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-4">
+                  <!-- Toggle: Strict JSON Schema -->
+                  <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                    <input type="checkbox" id="toggleStrictSchema" checked onchange="renderWorkbench()" class="sr-only peer" />
+                    <div class="w-8 h-4 bg-hairline rounded-full peer peer-checked:bg-ink relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:w-3 after:h-3 after:rounded-full after:transition-all peer-checked:after:translate-x-4"></div>
+                    <span class="font-mono text-[11px] font-medium text-ink">Strict JSON Schema</span>
+                  </label>
+
+                  <!-- Toggle: Guard PII Redaction -->
+                  <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                    <input type="checkbox" id="togglePiiGuard" checked onchange="renderWorkbench()" class="sr-only peer" />
+                    <div class="w-8 h-4 bg-hairline rounded-full peer peer-checked:bg-signal relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:w-3 after:h-3 after:rounded-full after:transition-all peer-checked:after:translate-x-4"></div>
+                    <span class="font-mono text-[11px] font-medium text-ink">Guard PII Redaction</span>
+                  </label>
+                </div>
+
+                <span id="wbConfidence" class="font-mono text-[11px] text-slate">conf: <strong class="text-ink">0.994</strong></span>
+              </div>
+
+              <!-- Stylized Miniature Document Preview -->
+              <div id="wbDocPreview" class="px-4 py-3.5 border-b border-hairline bg-surface">
+                <!-- Populated dynamically by JS -->
+              </div>
+
+              <!-- Live Syntax-Highlighted JSON Output -->
+              <div class="bg-codeBg p-4 flex-1 overflow-x-auto code-scroll">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-slate">POST /v1/pipelines/extract — 200 OK</span>
+                  <button
+                    type="button"
+                    onclick="copyWorkbenchJson(this)"
+                    class="font-mono text-[11px] text-slate hover:text-white transition-colors"
+                  >
+                    Copy JSON
+                  </button>
+                </div>
+                <pre id="wbJsonOutput" class="font-mono text-xs leading-relaxed text-gray-200 whitespace-pre"></pre>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <section id="platform">
-      <div class="container">
-        <h2>Core Platform Modules</h2>
-        <p class="section-sub">Modular services designed for predictable latency, strict JSON schema adherence, and auditable execution.</p>
-        <div class="grid-3">
-          <div class="card">
-            <span class="tag">01 / EXTRACTION</span>
-            <h3>Kestrel DocParse</h3>
-            <p>High-throughput OCR and layout-aware parsing engine converting PDFs, invoices, and compliance filings into typed JSON payloads with field-level confidence scores.</p>
+    <!-- ==================== 3. CORE PLATFORM ARCHITECTURE (INTERACTIVE SPLIT-PANE) ==================== -->
+    <section id="platform" class="border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="border-x border-hairline bg-surface">
+          <!-- Section Header -->
+          <div class="p-6 sm:p-10 lg:p-12 border-b border-hairline">
+            <div class="font-mono text-[11px] font-medium uppercase tracking-wider text-signal mb-2">01 / PLATFORM ARCHITECTURE</div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-display text-ink max-w-2xl">
+              Three composable primitives for deterministic document pipelines.
+            </h2>
           </div>
-          <div class="card">
-            <span class="tag">02 / ORCHESTRATION</span>
-            <h3>Kestrel FlowEngine</h3>
-            <p>Event-driven webhook router and asynchronous job queue supporting idempotent retries, rate-limit smoothing, and multi-provider API fallback chains.</p>
-          </div>
-          <div class="card">
-            <span class="tag">03 / GOVERNANCE</span>
-            <h3>Kestrel Guard</h3>
-            <p>Inline policy evaluation, PII redaction, and immutable request audit logging built for regulated internal workflows and LLM-assisted pipelines.</p>
+
+          <!-- Split Pane: Module Selector (Left) + Technical Detail & SVG Diagram (Right) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left Selector List -->
+            <div class="lg:col-span-5 divide-y divide-hairline border-b lg:border-b-0 lg:border-r border-hairline">
+              <button
+                type="button"
+                data-mod="docparse"
+                onclick="selectModule('docparse')"
+                class="mod-btn w-full text-left p-6 sm:p-8 bg-paper border-l-2 border-signal transition-colors focus:outline-none"
+              >
+                <div class="font-mono text-xs text-signal font-medium mb-1.5">01 / EXTRACTION</div>
+                <h3 class="text-lg font-semibold text-ink mb-2">Kestrel DocParse</h3>
+                <p class="text-sm text-slate leading-relaxed">
+                  Layout-aware OCR and typed JSON extraction for multi-page PDFs, dense financial tables, and scanned operational records.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                data-mod="flowengine"
+                onclick="selectModule('flowengine')"
+                class="mod-btn w-full text-left p-6 sm:p-8 bg-surface hover:bg-paper/60 border-l-2 border-transparent transition-colors focus:outline-none"
+              >
+                <div class="font-mono text-xs text-slate font-medium mb-1.5">02 / ORCHESTRATION</div>
+                <h3 class="text-lg font-semibold text-ink mb-2">Kestrel FlowEngine</h3>
+                <p class="text-sm text-slate leading-relaxed">
+                  Event-driven webhook router with idempotent retry queues, rate-limit smoothing, and deterministic multi-provider API fallback.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                data-mod="guard"
+                onclick="selectModule('guard')"
+                class="mod-btn w-full text-left p-6 sm:p-8 bg-surface hover:bg-paper/60 border-l-2 border-transparent transition-colors focus:outline-none"
+              >
+                <div class="font-mono text-xs text-slate font-medium mb-1.5">03 / GOVERNANCE</div>
+                <h3 class="text-lg font-semibold text-ink mb-2">Kestrel Guard</h3>
+                <p class="text-sm text-slate leading-relaxed">
+                  Inline policy evaluation, deterministic PII redaction, and immutable cryptographic audit logs before payloads leave your perimeter.
+                </p>
+              </button>
+            </div>
+
+            <!-- Right Detail Pane + Interactive SVG Architecture Flow -->
+            <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between bg-paper/40">
+              <!-- SVG Architecture Flow Diagram -->
+              <div class="bg-surface border border-hairline rounded-md p-4 sm:p-6 mb-8 arch-grid-bg overflow-x-auto">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-slate mb-4">PIPELINE EXECUTION TOPOLOGY</div>
+                <svg viewBox="0 0 620 130" class="w-full min-w-[460px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kestrel Pipeline Architecture Diagram">
+                  <!-- Connecting Arrows -->
+                  <line x1="175" y1="65" x2="215" y2="65" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <polygon points="215,61 223,65 215,69" fill="#94A3B8"/>
+                  <line x1="395" y1="65" x2="435" y2="65" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <polygon points="435,61 443,65 435,69" fill="#94A3B8"/>
+
+                  <!-- Node 1: DocParse -->
+                  <g id="svgNodeDocparse" class="cursor-pointer" onclick="selectModule('docparse')">
+                    <rect id="svgRectDocparse" x="10" y="25" width="165" height="80" rx="4" fill="#FFFFFF" stroke="#C2410C" stroke-width="2"/>
+                    <text x="24" y="48" font-family="IBM Plex Mono, monospace" font-size="10" fill="#C2410C" font-weight="500">01 / DOCPARSE</text>
+                    <text x="24" y="68" font-family="Inter, sans-serif" font-size="13" fill="#111315" font-weight="600">OCR &amp; Schema</text>
+                    <text x="24" y="88" font-family="IBM Plex Mono, monospace" font-size="10" fill="#525866">PDF/IMG → JSON</text>
+                  </g>
+
+                  <!-- Node 2: Guard -->
+                  <g id="svgNodeGuard" class="cursor-pointer" onclick="selectModule('guard')">
+                    <rect id="svgRectGuard" x="225" y="25" width="170" height="80" rx="4" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="1.5"/>
+                    <text x="239" y="48" font-family="IBM Plex Mono, monospace" font-size="10" fill="#525866" font-weight="500">03 / GUARD</text>
+                    <text x="239" y="68" font-family="Inter, sans-serif" font-size="13" fill="#111315" font-weight="600">Policy &amp; PII Filter</text>
+                    <text x="239" y="88" font-family="IBM Plex Mono, monospace" font-size="10" fill="#525866">Redact + Audit Hash</text>
+                  </g>
+
+                  <!-- Node 3: FlowEngine -->
+                  <g id="svgNodeFlowengine" class="cursor-pointer" onclick="selectModule('flowengine')">
+                    <rect id="svgRectFlowengine" x="445" y="25" width="165" height="80" rx="4" fill="#FFFFFF" stroke="#E2E0D8" stroke-width="1.5"/>
+                    <text x="459" y="48" font-family="IBM Plex Mono, monospace" font-size="10" fill="#525866" font-weight="500">02 / FLOWENGINE</text>
+                    <text x="459" y="68" font-family="Inter, sans-serif" font-size="13" fill="#111315" font-weight="600">Webhook Router</text>
+                    <text x="459" y="88" font-family="IBM Plex Mono, monospace" font-size="10" fill="#525866">HMAC + Retries</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Dynamic Module Technical Details -->
+              <div id="moduleDetailBox" class="bg-surface border border-hairline rounded-md p-6">
+                <!-- Populated by JS -->
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="architecture">
-      <div class="container">
-        <h2>Integration Overview</h2>
-        <p class="section-sub">All services expose versioned REST endpoints authenticated via scoped bearer tokens and signed webhook callbacks.</p>
-        <div class="arch-box">
-POST /v1/pipelines/extract HTTP/1.1<br/>
-Host: api.kestrelsystems.me<br/>
-Authorization: Bearer ks_live_••••••••••••••••<br/>
-Content-Type: application/json<br/><br/>
-{<br/>
-  "pipeline": "invoice-schema-v2",<br/>
-  "strict_validation": true,<br/>
-  "redact_pii": ["tax_id", "account_number"]<br/>
-}
+    <!-- ==================== 4. DEVELOPER API & INTEGRATION SPEC ==================== -->
+    <section id="api" class="border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 border-x border-hairline bg-surface">
+
+          <!-- Left Column: Endpoint Guarantees -->
+          <div class="lg:col-span-5 p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-hairline">
+            <div class="font-mono text-[11px] font-medium uppercase tracking-wider text-signal mb-2">02 / DEVELOPER API</div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-display text-ink mb-4">
+              Predictable REST endpoints built for production backends.
+            </h2>
+            <p class="text-sm text-slate leading-relaxed mb-8">
+              Every pipeline exposes a versioned HTTPS endpoint with strict contract validation, scoped bearer authentication, and deterministic error codes.
+            </p>
+
+            <ul class="space-y-4 text-sm">
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-xs text-signal mt-0.5">01</span>
+                <div>
+                  <strong class="text-ink font-medium block">Versioned REST &amp; JSON Schema</strong>
+                  <span class="text-slate">Pin extraction behavior to immutable schema versions (<code class="font-mono text-xs text-ink">invoice-schema-v2</code>).</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-xs text-signal mt-0.5">02</span>
+                <div>
+                  <strong class="text-ink font-medium block">Idempotency-Key Headers</strong>
+                  <span class="text-slate">Safe client retries guaranteed via 24-hour idempotency locks on all mutating extraction requests.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-xs text-signal mt-0.5">03</span>
+                <div>
+                  <strong class="text-ink font-medium block">HMAC-SHA256 Webhook Signatures</strong>
+                  <span class="text-slate">Verify asynchronous callback authenticity using <code class="font-mono text-xs text-ink">X-Kestrel-Signature</code> and a 5-minute replay window.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-xs text-signal mt-0.5">04</span>
+                <div>
+                  <strong class="text-ink font-medium block">Zero-Retention Transient Buffers</strong>
+                  <span class="text-slate">Uploaded documents reside strictly in AES-256-GCM memory buffers and are zeroed upon response delivery.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Column: Multi-Language Code Switcher -->
+          <div class="lg:col-span-7 p-4 sm:p-8 lg:p-10 bg-paper/50 flex flex-col justify-center">
+            <div class="bg-codeBg rounded-md border border-ink/20 overflow-hidden shadow-sm">
+              <!-- Code Panel Header & Language Tabs -->
+              <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1" role="tablist" aria-label="Code language">
+                  <button
+                    type="button"
+                    data-lang="curl"
+                    onclick="selectCodeLang('curl')"
+                    class="lang-tab px-3 py-1.5 rounded text-xs font-mono font-medium bg-white/10 text-white transition-colors"
+                  >
+                    cURL
+                  </button>
+                  <button
+                    type="button"
+                    data-lang="python"
+                    onclick="selectCodeLang('python')"
+                    class="lang-tab px-3 py-1.5 rounded text-xs font-mono font-medium text-gray-400 hover:text-white transition-colors"
+                  >
+                    Python
+                  </button>
+                  <button
+                    type="button"
+                    data-lang="node"
+                    onclick="selectCodeLang('node')"
+                    class="lang-tab px-3 py-1.5 rounded text-xs font-mono font-medium text-gray-400 hover:text-white transition-colors"
+                  >
+                    Node.js
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  id="copyCodeBtn"
+                  onclick="copyApiCode()"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-white/15 text-xs font-mono text-gray-300 hover:text-white hover:border-white/30 transition-colors"
+                >
+                  <span>Copy</span>
+                </button>
+              </div>
+
+              <!-- Code Body -->
+              <div class="p-5 overflow-x-auto code-scroll">
+                <pre id="apiCodeDisplay" class="font-mono text-xs sm:text-[13px] leading-relaxed text-gray-200 whitespace-pre"></pre>
+              </div>
+
+              <!-- Code Footer -->
+              <div class="px-4 py-2.5 border-t border-white/10 bg-black/20 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-gray-400">
+                <span>Endpoint: https://api.kestrelsystems.me/v1/pipelines/extract</span>
+                <span class="text-statusGreen">TLS 1.3 Enforced</span>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <section id="security">
-      <div class="container">
-        <h2>Security & Data Handling</h2>
-        <p class="section-sub">Built with zero-retention defaults for transient document processing.</p>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Transport & Storage Encryption</h3>
-            <p>All external traffic is enforced over TLS 1.3. Ephemeral processing buffers are encrypted at rest using AES-256 and purged immediately upon job completion.</p>
+    <!-- ==================== 5. ENGINEERING SPECIFICATIONS & SECURITY GUARANTEES ==================== -->
+    <section id="security" class="border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="border-x border-hairline bg-surface">
+          <div class="p-6 sm:p-10 lg:p-12 border-b border-hairline flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] font-medium uppercase tracking-wider text-signal mb-2">03 / SECURITY &amp; SPECIFICATIONS</div>
+              <h2 class="text-2xl sm:text-3xl font-semibold tracking-display text-ink">
+                Verifiable infrastructure guarantees.
+              </h2>
+            </div>
+            <p class="text-sm text-slate max-w-md">
+              Designed for regulated finance, logistics, and compliance teams requiring strict data isolation and auditable execution.
+            </p>
           </div>
-          <div class="card">
-            <h3>No Model Training on Client Data</h3>
-            <p>Customer documents, prompts, and extracted payloads are strictly isolated per workspace and are never used to train external or shared foundation models.</p>
-          </div>
-          <div class="card">
-            <h3>Role-Based Access Control</h3>
-            <p>Granular API key scoping, IP allowlisting, and full audit trails across every workspace member and automated service account.</p>
+
+          <!-- Editorial Specification Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-hairline bg-paper/70 font-mono text-[11px] uppercase tracking-wider text-slate">
+                  <th class="py-3.5 px-6 sm:px-10 font-medium">Control Domain</th>
+                  <th class="py-3.5 px-6 font-medium">Specification</th>
+                  <th class="py-3.5 px-6 sm:px-10 font-medium">Enforcement &amp; Audit</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline text-sm">
+                <tr class="hover:bg-paper/40 transition-colors">
+                  <td class="py-4 px-6 sm:px-10 font-medium text-ink">Transport Security</td>
+                  <td class="py-4 px-6 font-mono text-xs text-ink">TLS 1.3 (HSTS Preload)</td>
+                  <td class="py-4 px-6 sm:px-10 text-slate">All API ingress and outbound webhooks reject connections below TLS 1.2+.</td>
+                </tr>
+                <tr class="hover:bg-paper/40 transition-colors">
+                  <td class="py-4 px-6 sm:px-10 font-medium text-ink">Ephemeral Buffer Encryption</td>
+                  <td class="py-4 px-6 font-mono text-xs text-ink">AES-256-GCM</td>
+                  <td class="py-4 px-6 sm:px-10 text-slate">Per-request ephemeral keys encrypt in-flight document chunks during OCR parsing.</td>
+                </tr>
+                <tr class="hover:bg-paper/40 transition-colors">
+                  <td class="py-4 px-6 sm:px-10 font-medium text-ink">Data Retention</td>
+                  <td class="py-4 px-6 font-mono text-xs text-ink">0-Day Default (Zero-Retention)</td>
+                  <td class="py-4 px-6 sm:px-10 text-slate">Raw files and extracted payloads are purged immediately post-webhook acknowledgment.</td>
+                </tr>
+                <tr class="hover:bg-paper/40 transition-colors">
+                  <td class="py-4 px-6 sm:px-10 font-medium text-ink">Model Training Policy</td>
+                  <td class="py-4 px-6 font-mono text-xs text-ink">Strict Opt-Out / Isolated</td>
+                  <td class="py-4 px-6 sm:px-10 text-slate">Client documents are never used to train foundation or shared OCR models.</td>
+                </tr>
+                <tr class="hover:bg-paper/40 transition-colors">
+                  <td class="py-4 px-6 sm:px-10 font-medium text-ink">Webhook Verification</td>
+                  <td class="py-4 px-6 font-mono text-xs text-ink">HMAC-SHA256 + Replay Window</td>
+                  <td class="py-4 px-6 sm:px-10 text-slate">Signed payloads include Unix timestamps validated within a strict 300-second window.</td>
+                </tr>
+                <tr class="hover:bg-paper/40 transition-colors">
+                  <td class="py-4 px-6 sm:px-10 font-medium text-ink">Schema Validation</td>
+                  <td class="py-4 px-6 font-mono text-xs text-ink">JSON Schema Draft 2020-12</td>
+                  <td class="py-4 px-6 sm:px-10 text-slate">Payloads failing type or regex constraints trigger deterministic fallback or dead-letter routing.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" style="border-bottom: none;">
-      <div class="container">
-        <h2>Organization & Team Contacts</h2>
-        <p class="section-sub">For API onboarding, integration support, or security reviews, contact our engineering and operations leads directly.</p>
-        <div class="contact-grid">
-          <div class="contact-item">
-            <strong>Platform & Infrastructure</strong>
-            <a href="mailto:rohan.kulkarni@kestrelsystems.me">rohan.kulkarni@kestrelsystems.me</a>
+    <!-- ==================== 6. ORGANIZATION & ENGINEERING CONTACTS ==================== -->
+    <section id="team" class="border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 border-x border-hairline bg-surface">
+
+          <!-- Left Column: Architectural Team Directory (7 cols) -->
+          <div class="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-hairline">
+            <div class="p-6 sm:p-10 lg:p-12 border-b border-hairline">
+              <div class="font-mono text-[11px] font-medium uppercase tracking-wider text-signal mb-2">04 / ORGANIZATION DIRECTORY</div>
+              <h2 class="text-2xl sm:text-3xl font-semibold tracking-display text-ink mb-2">
+                Direct engineering &amp; operations contacts.
+              </h2>
+              <p class="text-sm text-slate">
+                Reach the responsible lead directly for API onboarding, security reviews, or billing coordination.
+              </p>
+            </div>
+
+            <div class="divide-y divide-hairline">
+              <!-- Contact 1 -->
+              <div class="px-6 sm:px-10 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-paper/40 transition-colors">
+                <div>
+                  <div class="font-medium text-ink text-sm">Ananya Deshmukh</div>
+                  <div class="text-xs text-slate">Lead Product Engineer</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <a href="mailto:ananya.deshmukh@kestrelsystems.me" class="font-mono text-xs text-ink hover:text-signal transition-colors">ananya.deshmukh@kestrelsystems.me</a>
+                  <button type="button" onclick="copyText('ananya.deshmukh@kestrelsystems.me', this)" class="px-2 py-1 rounded border border-hairline bg-paper text-[11px] font-mono text-slate hover:text-ink transition-colors">Copy</button>
+                </div>
+              </div>
+
+              <!-- Contact 2 -->
+              <div class="px-6 sm:px-10 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-paper/40 transition-colors">
+                <div>
+                  <div class="font-medium text-ink text-sm">Rohan Kulkarni</div>
+                  <div class="text-xs text-slate">Platform &amp; Infrastructure Lead</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <a href="mailto:rohan.kulkarni@kestrelsystems.me" class="font-mono text-xs text-ink hover:text-signal transition-colors">rohan.kulkarni@kestrelsystems.me</a>
+                  <button type="button" onclick="copyText('rohan.kulkarni@kestrelsystems.me', this)" class="px-2 py-1 rounded border border-hairline bg-paper text-[11px] font-mono text-slate hover:text-ink transition-colors">Copy</button>
+                </div>
+              </div>
+
+              <!-- Contact 3 -->
+              <div class="px-6 sm:px-10 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-paper/40 transition-colors">
+                <div>
+                  <div class="font-medium text-ink text-sm">Vikram Nair</div>
+                  <div class="text-xs text-slate">Systems &amp; Security Engineer</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <a href="mailto:vikram.nair@kestrelsystems.me" class="font-mono text-xs text-ink hover:text-signal transition-colors">vikram.nair@kestrelsystems.me</a>
+                  <button type="button" onclick="copyText('vikram.nair@kestrelsystems.me', this)" class="px-2 py-1 rounded border border-hairline bg-paper text-[11px] font-mono text-slate hover:text-ink transition-colors">Copy</button>
+                </div>
+              </div>
+
+              <!-- Contact 4 -->
+              <div class="px-6 sm:px-10 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-paper/40 transition-colors">
+                <div>
+                  <div class="font-medium text-ink text-sm">Meera Krishnan</div>
+                  <div class="text-xs text-slate">Solutions &amp; Integrations Manager</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <a href="mailto:meera.krishnan@kestrelsystems.me" class="font-mono text-xs text-ink hover:text-signal transition-colors">meera.krishnan@kestrelsystems.me</a>
+                  <button type="button" onclick="copyText('meera.krishnan@kestrelsystems.me', this)" class="px-2 py-1 rounded border border-hairline bg-paper text-[11px] font-mono text-slate hover:text-ink transition-colors">Copy</button>
+                </div>
+              </div>
+
+              <!-- Contact 5 -->
+              <div class="px-6 sm:px-10 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-paper/40 transition-colors">
+                <div>
+                  <div class="font-medium text-ink text-sm">Siddharth Joshi</div>
+                  <div class="text-xs text-slate">Operations &amp; Billing Coordinator</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <a href="mailto:siddharth.joshi@kestrelsystems.me" class="font-mono text-xs text-ink hover:text-signal transition-colors">siddharth.joshi@kestrelsystems.me</a>
+                  <button type="button" onclick="copyText('siddharth.joshi@kestrelsystems.me', this)" class="px-2 py-1 rounded border border-hairline bg-paper text-[11px] font-mono text-slate hover:text-ink transition-colors">Copy</button>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="contact-item">
-            <strong>Product Engineering</strong>
-            <a href="mailto:ananya.deshmukh@kestrelsystems.me">ananya.deshmukh@kestrelsystems.me</a>
+
+          <!-- Right Column: Interactive Engineering & Sandbox Inquiry Form (5 cols) -->
+          <div class="lg:col-span-5 p-6 sm:p-10 bg-paper/50">
+            <h3 class="text-lg font-semibold text-ink mb-1">Engineering &amp; Sandbox Inquiry</h3>
+            <p class="text-xs text-slate mb-6">
+              Routes directly to the appropriate lead via your mail client or copies a formatted brief.
+            </p>
+
+            <form id="inquiryForm" onsubmit="handleInquirySubmit(event)" class="space-y-4" novalidate>
+              <div>
+                <label for="inqName" class="block font-mono text-[11px] uppercase text-slate mb-1.5">Full Name</label>
+                <input
+                  type="text"
+                  id="inqName"
+                  required
+                  placeholder="e.g. Priya Sharma"
+                  class="w-full px-3 py-2 rounded border border-hairline bg-surface text-sm text-ink focus:outline-none focus:border-ink"
+                />
+              </div>
+
+              <div>
+                <label for="inqEmail" class="block font-mono text-[11px] uppercase text-slate mb-1.5">Work Email</label>
+                <input
+                  type="email"
+                  id="inqEmail"
+                  required
+                  placeholder="name@company.com"
+                  class="w-full px-3 py-2 rounded border border-hairline bg-surface text-sm text-ink focus:outline-none focus:border-ink"
+                />
+              </div>
+
+              <div>
+                <label for="inqDept" class="block font-mono text-[11px] uppercase text-slate mb-1.5">Route To Department</label>
+                <select
+                  id="inqDept"
+                  class="w-full px-3 py-2 rounded border border-hairline bg-surface text-sm text-ink focus:outline-none focus:border-ink"
+                >
+                  <option value="rohan.kulkarni@kestrelsystems.me">Platform &amp; Infrastructure (Rohan Kulkarni)</option>
+                  <option value="ananya.deshmukh@kestrelsystems.me">Product &amp; API Specs (Ananya Deshmukh)</option>
+                  <option value="vikram.nair@kestrelsystems.me">Security &amp; Compliance (Vikram Nair)</option>
+                  <option value="meera.krishnan@kestrelsystems.me">Solutions &amp; Integrations (Meera Krishnan)</option>
+                  <option value="siddharth.joshi@kestrelsystems.me">Operations &amp; Billing (Siddharth Joshi)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inqUseCase" class="block font-mono text-[11px] uppercase text-slate mb-1.5">Pipeline / Use Case</label>
+                <textarea
+                  id="inqUseCase"
+                  rows="3"
+                  required
+                  placeholder="Describe document volume, target schema, or sandbox requirements..."
+                  class="w-full px-3 py-2 rounded border border-hairline bg-surface text-sm text-ink focus:outline-none focus:border-ink resize-none"
+                ></textarea>
+              </div>
+
+              <!-- Validation / Status Feedback -->
+              <div id="inqFeedback" class="hidden text-xs font-mono p-2.5 rounded border"></div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  type="submit"
+                  class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded bg-ink hover:bg-signal text-white text-xs font-medium transition-colors"
+                >
+                  Open Mail Draft
+                </button>
+                <button
+                  type="button"
+                  onclick="copyInquiryBrief(this)"
+                  class="inline-flex items-center justify-center px-3.5 py-2.5 rounded border border-hairline bg-surface hover:border-ink/40 text-ink text-xs font-mono transition-colors"
+                >
+                  Copy Brief
+                </button>
+              </div>
+            </form>
           </div>
-          <div class="contact-item">
-            <strong>Security & Systems</strong>
-            <a href="mailto:vikram.nair@kestrelsystems.me">vikram.nair@kestrelsystems.me</a>
-          </div>
-          <div class="contact-item">
-            <strong>Solutions & Integrations</strong>
-            <a href="mailto:meera.krishnan@kestrelsystems.me">meera.krishnan@kestrelsystems.me</a>
-          </div>
+
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
-      <span>© 2026 Kestrel Systems. All rights reserved.</span>
-      <span>Domain: kestrelsystems.me</span>
+  <!-- ==================== 7. ARCHITECTURAL FOOTER ==================== -->
+  <footer class="bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="font-semibold text-sm text-ink">Kestrel Systems</span>
+            <span class="text-hairline">|</span>
+            <span class="font-mono text-xs text-slate">kestrelsystems.me</span>
+          </div>
+          <p class="font-mono text-xs text-slate">
+            &copy; 2026 Kestrel Systems. Edge Regions: ap-south-1 (Mumbai) &middot; eu-central-1 (Frankfurt) &middot; us-east-1 (Virginia).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 text-xs font-medium text-slate">
+          <button type="button" onclick="openModal('privacyModal')" class="hover:text-ink transition-colors">Privacy Policy</button>
+          <button type="button" onclick="openModal('securityModal')" class="hover:text-ink transition-colors">Security Architecture</button>
+          <button type="button" onclick="openModal('termsModal')" class="hover:text-ink transition-colors">Terms of Service</button>
+          <button type="button" onclick="openModal('statusModal')" class="inline-flex items-center gap-1.5 font-mono text-statusGreen hover:underline">
+            <span class="w-1.5 h-1.5 rounded-full bg-statusGreen"></span>
+            Status
+          </button>
+        </div>
+      </div>
     </div>
   </footer>
+
+  <!-- ==================== MODALS (STATUS & LEGAL) ==================== -->
+
+  <!-- System Status Modal -->
+  <div id="statusModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="statusModalTitle">
+    <div class="bg-surface border border-hairline rounded-md max-w-lg w-full overflow-hidden shadow-xl">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-paper/70">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-statusGreen"></span>
+          <h3 id="statusModalTitle" class="font-semibold text-sm text-ink">Kestrel Systems — Operational Status</h3>
+        </div>
+        <button type="button" onclick="closeModal('statusModal')" class="text-slate hover:text-ink font-mono text-xs">ESC / Close</button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="p-3 rounded border border-statusGreen/30 bg-statusGreen/5 font-mono text-xs text-statusGreen">
+          All extraction pipelines, policy guards, and webhook routers are operating normally.
+        </div>
+
+        <div>
+          <div class="font-mono text-[11px] uppercase text-slate mb-2">Regional Edge Nodes</div>
+          <div class="divide-y divide-hairline border border-hairline rounded text-xs font-mono">
+            <div class="px-3.5 py-2.5 flex items-center justify-between">
+              <span class="text-ink">Mumbai (ap-south-1)</span>
+              <span class="text-statusGreen">OPERATIONAL &middot; 28ms</span>
+            </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between">
+              <span class="text-ink">Frankfurt (eu-central-1)</span>
+              <span class="text-statusGreen">OPERATIONAL &middot; 34ms</span>
+            </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between">
+              <span class="text-ink">Virginia (us-east-1)</span>
+              <span class="text-statusGreen">OPERATIONAL &middot; 31ms</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-mono text-[11px] uppercase text-slate mb-2">Core Services</div>
+          <div class="divide-y divide-hairline border border-hairline rounded text-xs">
+            <div class="px-3.5 py-2 flex items-center justify-between">
+              <span class="text-ink font-medium">Kestrel DocParse API</span>
+              <span class="font-mono text-statusGreen">99.99% Uptime</span>
+            </div>
+            <div class="px-3.5 py-2 flex items-center justify-between">
+              <span class="text-ink font-medium">Kestrel FlowEngine Webhooks</span>
+              <span class="font-mono text-statusGreen">99.98% Uptime</span>
+            </div>
+            <div class="px-3.5 py-2 flex items-center justify-between">
+              <span class="text-ink font-medium">Kestrel Guard PII Engine</span>
+              <span class="font-mono text-statusGreen">100.0% Uptime</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal -->
+  <div id="privacyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="bg-surface border border-hairline rounded-md max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-paper/70">
+        <h3 id="privacyModalTitle" class="font-semibold text-sm text-ink">Privacy Policy</h3>
+        <button type="button" onclick="closeModal('privacyModal')" class="text-slate hover:text-ink font-mono text-xs">Close</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate leading-relaxed">
+        <p class="font-mono text-xs text-ink">Effective Date: January 1, 2026 &middot; Domain: kestrelsystems.me</p>
+        <p>Kestrel Systems processes operational documents strictly as a B2B data processor on behalf of engineering organizations. By default, all document payloads submitted to <code class="font-mono text-xs text-ink">api.kestrelsystems.me</code> are processed in volatile memory buffers and purged immediately upon webhook or synchronous response delivery (0-day retention).</p>
+        <p><strong class="text-ink">No Model Training:</strong> Customer documents, extracted JSON payloads, and metadata are never used to train, fine-tune, or evaluate shared or external machine learning models.</p>
+        <p><strong class="text-ink">Contact:</strong> For data protection inquiries or DPA requests, contact <a href="mailto:vikram.nair@kestrelsystems.me" class="text-signal underline">vikram.nair@kestrelsystems.me</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Security Architecture Modal -->
+  <div id="securityModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="securityModalTitle">
+    <div class="bg-surface border border-hairline rounded-md max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-paper/70">
+        <h3 id="securityModalTitle" class="font-semibold text-sm text-ink">Security Architecture Overview</h3>
+        <button type="button" onclick="closeModal('securityModal')" class="text-slate hover:text-ink font-mono text-xs">Close</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate leading-relaxed">
+        <p><strong class="text-ink">Encryption in Transit &amp; Memory:</strong> All ingress and egress connections enforce TLS 1.3. Ephemeral processing buffers are encrypted using AES-256-GCM with per-request keys.</p>
+        <p><strong class="text-ink">Tenant Isolation:</strong> Each workspace operates with scoped bearer tokens, optional IP allowlisting, and isolated webhook signing secrets (HMAC-SHA256).</p>
+        <p><strong class="text-ink">Vulnerability Disclosure:</strong> Security researchers and enterprise reviewers may report findings directly to <a href="mailto:vikram.nair@kestrelsystems.me" class="text-signal underline">vikram.nair@kestrelsystems.me</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms of Service Modal -->
+  <div id="termsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+    <div class="bg-surface border border-hairline rounded-md max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-paper/70">
+        <h3 id="termsModalTitle" class="font-semibold text-sm text-ink">Terms of Service</h3>
+        <button type="button" onclick="closeModal('termsModal')" class="text-slate hover:text-ink font-mono text-xs">Close</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate leading-relaxed">
+        <p class="font-mono text-xs text-ink">Last Updated: January 1, 2026</p>
+        <p>Access to Kestrel Systems APIs and workflow infrastructure is governed by these Terms of Service and any applicable Master Services Agreement (MSA). Customers retain 100% ownership of all submitted documents and extracted structured outputs.</p>
+        <p><strong class="text-ink">Acceptable Use:</strong> Customers must not use Kestrel Systems infrastructure to process unlawful material or attempt to bypass rate limits and tenant isolation boundaries.</p>
+        <p><strong class="text-ink">Billing &amp; Operations:</strong> For enterprise licensing or SLA inquiries, contact <a href="mailto:siddharth.joshi@kestrelsystems.me" class="text-signal underline">siddharth.joshi@kestrelsystems.me</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: INTERACTIVITY & STATE ==================== -->
+  <script>
+    // ------------------------------------------------------------------
+    // 1. WORKBENCH DATA & DYNAMIC RENDERING
+    // ------------------------------------------------------------------
+    let activeDocKey = 'invoice';
+
+    const WORKBENCH_DOCS = {
+      invoice: {
+        title: 'Vendor Invoice #4082',
+        filename: 'inv_4082_meridian_freight.pdf',
+        pages: '2 pages · 300 DPI',
+        previewRows: [
+          ['Issuer', 'Meridian Freight Logistics Pvt. Ltd.'],
+          ['Tax ID (GSTIN)', '27AABCM4920K1Z4'],
+          ['Settlement Acct', 'HDFC-004920194821'],
+          ['Billing Contact', 'accounts@meridianfreight.in'],
+          ['Total Due', 'INR 148,500.00 (Net 30)']
+        ],
+        latencyBase: 138,
+        confidence: 0.994,
+        buildPayload: (strict, redact) => ({
+          pipeline: 'invoice-schema-v2',
+          document_id: 'doc_01J9K4X8M2',
+          schema_validation: strict ? 'PASS (Draft 2020-12)' : 'BYPASSED',
+          vendor: {
+            legal_name: 'Meridian Freight Logistics Pvt. Ltd.',
+            tax_id: redact ? '[REDACTED_PII]' : '27AABCM4920K1Z4',
+            billing_email: redact ? '[REDACTED_PII]' : 'accounts@meridianfreight.in'
+          },
+          settlement: {
+            bank_account: redact ? '[REDACTED_PII]' : 'HDFC-004920194821',
+            currency: 'INR',
+            total_amount: 148500.00
+          },
+          audit: {
+            pii_fields_redacted: redact ? 3 : 0,
+            retention_policy: '0-day-ephemeral'
+          }
+        })
+      },
+      gst: {
+        title: 'Compliance Filing (GST)',
+        filename: 'gstr3b_q3_2026_filing.pdf',
+        pages: '4 pages · Vector PDF',
+        previewRows: [
+          ['Filing Entity', 'Apex Precision Components'],
+          ['GSTIN', '29AAECA8831F1Z9'],
+          ['Signatory Email', 'cfo@apexprecision.co.in'],
+          ['Period', 'Q3 FY2026 (Oct–Dec)'],
+          ['Net Tax Liability', 'INR 612,420.00']
+        ],
+        latencyBase: 164,
+        confidence: 0.991,
+        buildPayload: (strict, redact) => ({
+          pipeline: 'gst-compliance-v1',
+          document_id: 'doc_01J9K5P1R7',
+          schema_validation: strict ? 'PASS (Draft 2020-12)' : 'BYPASSED',
+          taxpayer: {
+            entity_name: 'Apex Precision Components',
+            gstin: redact ? '[REDACTED_PII]' : '29AAECA8831F1Z9',
+            authorized_signatory: redact ? '[REDACTED_PII]' : 'cfo@apexprecision.co.in'
+          },
+          filing_summary: {
+            period: '2026-Q3',
+            net_liability_inr: 612420.00,
+            status: 'VERIFIED'
+          },
+          audit: {
+            pii_fields_redacted: redact ? 2 : 0,
+            retention_policy: '0-day-ephemeral'
+          }
+        })
+      },
+      manifest: {
+        title: 'Shipping Manifest',
+        filename: 'bol_nhava_sheva_8821.tiff',
+        pages: '1 page · Scanned TIFF',
+        previewRows: [
+          ['Bill of Lading', 'BOL-INNSA-882194'],
+          ['Consignee', 'Nordic Industrial Supply GmbH'],
+          ['Customs Broker', 'ops@nordicsupply.de'],
+          ['Container ID', 'MSKU-904812-7'],
+          ['Gross Weight', '18,450 kg']
+        ],
+        latencyBase: 119,
+        confidence: 0.988,
+        buildPayload: (strict, redact) => ({
+          pipeline: 'logistics-manifest-v3',
+          document_id: 'doc_01J9K6T9W4',
+          schema_validation: strict ? 'PASS (Draft 2020-12)' : 'BYPASSED',
+          shipment: {
+            bol_number: 'BOL-INNSA-882194',
+            container_id: 'MSKU-904812-7',
+            gross_weight_kg: 18450
+          },
+          consignee: {
+            company: 'Nordic Industrial Supply GmbH',
+            broker_contact: redact ? '[REDACTED_PII]' : 'ops@nordicsupply.de'
+          },
+          audit: {
+            pii_fields_redacted: redact ? 1 : 0,
+            retention_policy: '0-day-ephemeral'
+          }
+        })
+      }
+    };
+
+    function syntaxHighlightJson(obj) {
+      const jsonStr = JSON.stringify(obj, null, 2);
+      return jsonStr.replace(
+        /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
+        (match) => {
+          if (/^"/.test(match)) {
+            if (/:$/.test(match)) {
+              return `<span class="tok-key">${match}</span>`;
+            }
+            if (match.includes('[REDACTED_PII]')) {
+              return `<span class="tok-redact">${match}</span>`;
+            }
+            return `<span class="tok-str">${match}</span>`;
+          }
+          if (/true|false|null/.test(match)) {
+            return `<span class="tok-bool">${match}</span>`;
+          }
+          return `<span class="tok-num">${match}</span>`;
+        }
+      );
+    }
+
+    function selectWorkbenchDoc(key) {
+      activeDocKey = key;
+      document.querySelectorAll('.wb-tab').forEach((btn) => {
+        const isActive = btn.dataset.doc === key;
+        btn.classList.toggle('border-signal', isActive);
+        btn.classList.toggle('text-ink', isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+        btn.classList.toggle('text-slate', !isActive);
+      });
+      renderWorkbench();
+    }
+
+    function renderWorkbench() {
+      const doc = WORKBENCH_DOCS[activeDocKey];
+      const strict = document.getElementById('toggleStrictSchema').checked;
+      const redact = document.getElementById('togglePiiGuard').checked;
+
+      // Update latency & status readouts
+      const latency = doc.latencyBase + (redact ? 11 : 0) + (strict ? 6 : 0);
+      document.getElementById('wbLatency').innerHTML = `latency: <strong class="text-ink">${latency}ms</strong>`;
+      document.getElementById('wbConfidence').innerHTML = `conf: <strong class="text-ink">${doc.confidence.toFixed(3)}</strong>`;
+
+      const statusEl = document.getElementById('wbStatus');
+      if (strict) {
+        statusEl.className = 'inline-flex items-center gap-1.5 text-statusGreen font-medium';
+        statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-statusGreen"></span>SCHEMA PASS';
+      } else {
+        statusEl.className = 'inline-flex items-center gap-1.5 text-signal font-medium';
+        statusEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-signal"></span>UNVALIDATED';
+      }
+
+      // Render miniature document preview
+      const rowsHtml = doc.previewRows.map(([k, v]) => `
+        <div class="flex items-center justify-between text-xs py-0.5 gap-4">
+          <span class="text-slate">${k}</span>
+          <span class="font-mono text-ink truncate">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('wbDocPreview').innerHTML = `
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-mono text-[11px] font-medium text-ink">${doc.filename}</span>
+          <span class="font-mono text-[10px] text-slate">${doc.pages}</span>
+        </div>
+        <div class="bg-paper/70 border border-hairline rounded px-3 py-2 divide-y divide-hairline/60">
+          ${rowsHtml}
+        </div>
+      `;
+
+      // Render JSON output
+      const payload = doc.buildPayload(strict, redact);
+      window._currentWorkbenchJson = JSON.stringify(payload, null, 2);
+      document.getElementById('wbJsonOutput').innerHTML = syntaxHighlightJson(payload);
+    }
+
+    function copyWorkbenchJson(btn) {
+      copyToClipboard(window._currentWorkbenchJson || '', btn, 'Copy JSON');
+    }
+
+    // ------------------------------------------------------------------
+    // 2. CORE PLATFORM ARCHITECTURE MODULE SWITCHER
+    // ------------------------------------------------------------------
+    const MODULES = {
+      docparse: {
+        eyebrow: '01 / KESTREL DOCPARSE',
+        title: 'Layout-Aware OCR & Deterministic Schema Extraction',
+        desc: 'Converts multi-page PDFs, scanned invoices, and dense financial tables into strictly typed JSON objects with field-level confidence scores and bounding-box provenance.',
+        specs: [
+          ['Supported Formats', 'PDF, TIFF, PNG, JPEG (up to 500 pages)'],
+          ['Output Contract', 'JSON Schema Draft 2020-12'],
+          ['Throughput', 'Up to 1,200 pages / min per workspace']
+        ]
+      },
+      flowengine: {
+        eyebrow: '02 / KESTREL FLOWENGINE',
+        title: 'Event-Driven Webhook Router & Idempotent Queues',
+        desc: 'Delivers extracted payloads reliably to downstream ERPs and microservices with exponential backoff retries, rate-limit smoothing, and dead-letter queue inspection.',
+        specs: [
+          ['Delivery Guarantee', 'At-least-once with Idempotency-Key'],
+          ['Signing Standard', 'HMAC-SHA256 + 300s replay protection'],
+          ['Fallback Routing', 'Multi-region & multi-provider failover']
+        ]
+      },
+      guard: {
+        eyebrow: '03 / KESTREL GUARD',
+        title: 'Inline Policy Enforcement & Deterministic PII Redaction',
+        desc: 'Evaluates every extracted field against workspace compliance rules before egress—automatically redacting tax IDs, bank accounts, and personal emails with cryptographic audit hashes.',
+        specs: [
+          ['Redaction Engine', 'Regex + Named-Entity Deterministic Masking'],
+          ['Audit Trail', 'SHA-256 immutable execution receipts'],
+          ['Buffer Lifecycle', 'AES-256-GCM memory, 0-day retention']
+        ]
+      }
+    };
+
+    function selectModule(modKey) {
+      const mod = MODULES[modKey];
+
+      // Update left buttons
+      document.querySelectorAll('.mod-btn').forEach((btn) => {
+        const active = btn.dataset.mod === modKey;
+        btn.classList.toggle('bg-paper', active);
+        btn.classList.toggle('border-signal', active);
+        btn.classList.toggle('bg-surface', !active);
+        btn.classList.toggle('border-transparent', !active);
+      });
+
+      // Highlight SVG node
+      const rectMap = {
+        docparse: 'svgRectDocparse',
+        guard: 'svgRectGuard',
+        flowengine: 'svgRectFlowengine'
+      };
+      Object.entries(rectMap).forEach(([k, id]) => {
+        const rect = document.getElementById(id);
+        if (k === modKey) {
+          rect.setAttribute('stroke', '#C2410C');
+          rect.setAttribute('stroke-width', '2');
+        } else {
+          rect.setAttribute('stroke', '#E2E0D8');
+          rect.setAttribute('stroke-width', '1.5');
+        }
+      });
+
+      // Render detail pane
+      const specsHtml = mod.specs.map(([label, val]) => `
+        <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-t border-hairline text-xs">
+          <span class="text-slate">${label}</span>
+          <span class="font-mono text-ink font-medium">${val}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('moduleDetailBox').innerHTML = `
+        <div class="font-mono text-[11px] text-signal font-medium mb-1.5">${mod.eyebrow}</div>
+        <h3 class="text-lg font-semibold text-ink mb-2">${mod.title}</h3>
+        <p class="text-sm text-slate leading-relaxed mb-5">${mod.desc}</p>
+        <div>${specsHtml}</div>
+      `;
+    }
+
+    // ------------------------------------------------------------------
+    // 3. MULTI-LANGUAGE API CODE SWITCHER
+    // ------------------------------------------------------------------
+    let activeCodeLang = 'curl';
+
+    const API_SNIPPETS = {
+      curl: `curl -X POST https://api.kestrelsystems.me/v1/pipelines/extract \\
+  -H "Authorization: Bearer ks_live_98a4f2c1e0" \\
+  -H "Idempotency-Key: inv-4082-2026-01" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "pipeline": "invoice-schema-v2",
+    "document_url": "https://storage.internal/inv_4082.pdf",
+    "strict_validation": true,
+    "guard_policy": {
+      "redact_pii": ["tax_id", "bank_account", "billing_email"]
+    }
+  }'`,
+      python: `import requests
+
+response = requests.post(
+    "https://api.kestrelsystems.me/v1/pipelines/extract",
+    headers={
+        "Authorization": "Bearer ks_live_98a4f2c1e0",
+        "Idempotency-Key": "inv-4082-2026-01",
+    },
+    json={
+        "pipeline": "invoice-schema-v2",
+        "document_url": "https://storage.internal/inv_4082.pdf",
+        "strict_validation": True,
+        "guard_policy": {
+            "redact_pii": ["tax_id", "bank_account", "billing_email"]
+        },
+    },
+    timeout=15,
+)
+
+payload = response.json()
+print(payload["schema_validation"], payload["settlement"])`,
+      node: `const res = await fetch("https://api.kestrelsystems.me/v1/pipelines/extract", {
+  method: "POST",
+  headers: {
+    "Authorization": "Bearer ks_live_98a4f2c1e0",
+    "Idempotency-Key": "inv-4082-2026-01",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    pipeline: "invoice-schema-v2",
+    document_url: "https://storage.internal/inv_4082.pdf",
+    strict_validation: true,
+    guard_policy: {
+      redact_pii: ["tax_id", "bank_account", "billing_email"],
+    },
+  }),
+});
+
+const data = await res.json();
+console.log(data.schema_validation, data.settlement);`
+    };
+
+    function selectCodeLang(lang) {
+      activeCodeLang = lang;
+      document.querySelectorAll('.lang-tab').forEach((btn) => {
+        const active = btn.dataset.lang === lang;
+        btn.classList.toggle('bg-white/10', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-gray-400', !active);
+      });
+      document.getElementById('apiCodeDisplay').textContent = API_SNIPPETS[lang];
+    }
+
+    function copyApiCode() {
+      const btn = document.getElementById('copyCodeBtn');
+      copyToClipboard(API_SNIPPETS[activeCodeLang], btn, 'Copy');
+    }
+
+    // ------------------------------------------------------------------
+    // 4. INQUIRY FORM & CLIPBOARD UTILITY (IFRAME-SAFE)
+    // ------------------------------------------------------------------
+    function copyToClipboard(text, btnElement, originalLabel) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+
+        if (btnElement) {
+          btnElement.textContent = 'Copied';
+          setTimeout(() => {
+            btnElement.textContent = originalLabel;
+          }, 1800);
+        }
+      } catch (err) {
+        if (btnElement) {
+          btnElement.textContent = 'Copy Failed';
+          setTimeout(() => {
+            btnElement.textContent = originalLabel;
+          }, 1800);
+        }
+      }
+    }
+
+    function copyText(text, btn) {
+      copyToClipboard(text, btn, 'Copy');
+    }
+
+    function buildInquiryDetails() {
+      const name = document.getElementById('inqName').value.trim();
+      const email = document.getElementById('inqEmail').value.trim();
+      const dept = document.getElementById('inqDept').value;
+      const useCase = document.getElementById('inqUseCase').value.trim();
+      return { name, email, dept, useCase };
+    }
+
+    function showInquiryFeedback(msg, isError) {
+      const el = document.getElementById('inqFeedback');
+      el.classList.remove('hidden', 'border-signal/40', 'bg-signal/10', 'text-signal', 'border-statusGreen/40', 'bg-statusGreen/10', 'text-statusGreen');
+      if (isError) {
+        el.classList.add('border-signal/40', 'bg-signal/10', 'text-signal');
+      } else {
+        el.classList.add('border-statusGreen/40', 'bg-statusGreen/10', 'text-statusGreen');
+      }
+      el.textContent = msg;
+    }
+
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const { name, email, dept, useCase } = buildInquiryDetails();
+      if (!name || !email || !email.includes('@') || !useCase) {
+        showInquiryFeedback('Please fill in your name, a valid work email, and your use case.', true);
+        return;
+      }
+
+      const subject = encodeURIComponent(`[Kestrel Systems Inquiry] ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nWork Email: ${email}\n\nPipeline / Use Case:\n${useCase}\n\nSent via kestrelsystems.me`
+      );
+      window.location.href = `mailto:${dept}?subject=${subject}&body=${body}`;
+      showInquiryFeedback(`Opening mail draft addressed to ${dept}.`, false);
+    }
+
+    function copyInquiryBrief(btn) {
+      const { name, email, dept, useCase } = buildInquiryDetails();
+      const brief = `To: ${dept}\nFrom: ${name || '(Not specified)'} <${email || 'N/A'}>\n\nPipeline / Use Case:\n${useCase || '(Not specified)'}`;
+      copyToClipboard(brief, btn, 'Copy Brief');
+      showInquiryFeedback('Formatted inquiry brief copied to clipboard.', false);
+    }
+
+    // ------------------------------------------------------------------
+    // 5. MODALS & MOBILE MENU
+    // ------------------------------------------------------------------
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const isHidden = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // Close modals on backdrop click or Escape key
+    document.querySelectorAll('[role="dialog"]').forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal(modal.id);
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('[role="dialog"]').forEach((m) => closeModal(m.id));
+      }
+    });
+
+    // ------------------------------------------------------------------
+    // INITIALIZE ON LOAD
+    // ------------------------------------------------------------------
+    window.onload = function () {
+      renderWorkbench();
+      selectModule('docparse');
+      selectCodeLang('curl');
+    };
+  </script>
 </body>
 </html>
